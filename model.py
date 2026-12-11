@@ -25,3 +25,9 @@ def predict( text, model, vectorizer):
     proba=model.predict_proba(X)
     return prediction[0],max(proba[0])
 
+model, vectorizer = train_model()
+
+import joblib
+
+joblib.dump(model, "model.pkl")
+joblib.dump(vectorizer, "vectorizer.pkl")
